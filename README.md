@@ -276,7 +276,7 @@ et CPU relative au projet sélectionné)
 
 **Remarque** : Le pictogramme sera également visible depuis les fenêtres relatives à un projet
 et dans ce cas les deux courbes de droite présentent les informations relatives spécifiquement
-à ce projet). Comme pour chaque fenêtre la croix en haut à droite permet de retourner à 
+à ce projet. Comme pour chaque fenêtre la croix en haut à droite permet de retourner à 
 la fenêtre précédente.
 
 ### Ressortir de la fenêtre de paramétrage
