@@ -144,9 +144,9 @@ This file is called [list.csv](../.../blob/main/documentation/example_en/list.cs
 | no      | student3@institution.uk | student3  | English Student n°3 | group2 |
 | yes     | teacher1@institution.uk | teacher1  | English Teahcer n°1 |        |
 
-A pop-up window will then appear to confirm that the process has been successfully completed,
-as well as to display a list of the login email addresses and first and last names of each user
-in the system who has been affected by the operation.
+A pop-up window will then appear to confirm that the request has been processed,
+as well as to display a list of login email addresses and first and last names
+for each user in the system or affected by the operation.
 
 ![liste des utilisateurs](../../blob/main/documentation/img_en/list_user.png)
 
@@ -261,19 +261,20 @@ allows you to request the destruction of that image.
 
 ### Server performance visualisation
 
-It is possible to view the server's memory, swap and CPU usage
+It is possible to view the server's memory, swap, disk and CPU usage
 if desired during the generation of a toolchain or image. Simply click on the performance icon
 located at the top left of the settings window, and the performance window will open,
-displaying five performance curves. The useful information is located in the three curves at the bottom
-(the two curves at the top are reserved for viewing memory and CPU usage for the selected project).
-The three curves at the bottom show the memory, swap and CPU usage of the server.
-The top two curves show the memory and CPU usage of the selected project.
+displaying 6 performance curves. The useful information is located in the three curves at the left
+(the two curves at the right are reserved for viewing memory and CPU usage for the selected project).
+The four curves at the left show the memory, swap, disk and CPU usage of the server.
+The right two curves show the memory and CPU usage of the selected project.
 
 ![performance window](../../blob/main/documentation/img_fr/win_perf.png)
 
-**Note**: The pictogram will also be visible from the windows relating to a project,
-and in this case the two upper curves will display information specific to that project.
-As with each window, the cross in the top right-hand corner allows you to return to the previous window.
+**Note**: The icon will also be visible in project-specific windows;
+in this case, the two graphs on the right display information specific to
+that project. As with every window, the cross in the top-right-hand corner
+allows you to return to the previous window.
 
 ### Exit the settings window
 

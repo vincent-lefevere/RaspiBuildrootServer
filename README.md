@@ -147,7 +147,7 @@ Ce fichier s'appelle [list.csv](../../blob/main/documentation/exemple_fr/list.cs
 
 Une fenêtre popup apparait alors pour indiquer que le traitement a bien été pris en compte
 mais également pour afficher la liste des email de login et des nom/prénom
-de chaque utilisateur présent dans système et ayant été affecté par l'opération.
+de chaque utilisateur présent dans système ou ayant été affecté par l'opération.
 
 ![liste des utilisateurs](../../blob/main/documentation/img_fr/list_user.png)
 
@@ -264,18 +264,18 @@ d'image permet de demander sa destruction.
 
 ### Visualisation des performances du serveur
 
-Il est possible de visualiser l'utilisation de la mémoire, du swap et de la CPU du serveur
+Il est possible de visualiser l'utilisation de la mémoire, du swap, de l'espace disk et de la CPU du serveur
 si on le souhaite pendant la génération d'une toolchain ou d'une image. Il suffit de cliquer
 sur le pictogramme ![de performance](../../blob/main/docker-buildroot/html/img/status.png)
 situé en haut à gauche de la fenêtre de paramétrage, la fenêtre de performance s'ouvre alors
-et présente 5 courbes de performance. Les informations utiles sont situées dans les 3 courbes
-du bas (Les 2 courbes du haut étant réservées pour la visualisation de l'utilisation mémoire
+et présente 6 courbes de performance. Les informations utiles sont situées dans les 4 courbes
+de gauche (Les 2 courbes de droite étant réservées pour la visualisation de l'utilisation mémoire
 et CPU relative au projet sélectionné)
 
 ![fenêtre de performance](../../blob/main/documentation/img_fr/win_perf.png)
 
 **Remarque** : Le pictogramme sera également visible depuis les fenêtres relatives à un projet
-et dans ce cas les deux courbes du haut présentent les informations relatives spécifiquement
+et dans ce cas les deux courbes de droite présentent les informations relatives spécifiquement
 à ce projet). Comme pour chaque fenêtre la croix en haut à droite permet de retourner à 
 la fenêtre précédente.
 
