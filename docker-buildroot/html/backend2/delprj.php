@@ -8,9 +8,10 @@
  $id=(int) $_POST['id'];
  $login=$_SESSION['login'];
  $mysqli->query("LOCK TABLES projects WRITE, act WRITE");
- if ($mysqli->query("SELECT projects.id FROM projects INNER JOIN act ON projects.id=act.id WHERE act.email='$login' AND act.id=$id AND power IS NULL AND token is NOT NULL")->fetch_assoc()) {
-  $mysqli->query("DELETE FROM act WHERE id=$id");
-  $mysqli->query("DELETE FROM projects WHERE id=$id");
+ if ($mysqli->query("SELECT projects.id FROM projects INNER JOIN act ON projects.id=act.id WHERE act.email='{$login}' AND act.id={$id} AND power IS NULL AND token is NOT NULL")->fetch_assoc()) {
+  $mysqli->query("DELETE FROM act WHERE id={$id}");
+  $mysqli->query("DELETE FROM projects WHERE id={$id}");
+  system("sudo /usr/bin/docker exec -w /srv/git/projets.git docker-buildroot-git-1 git branch -D prj{$id}");
  }
  $mysqli->query("UNLOCK TABLES");
  frontend(0);
