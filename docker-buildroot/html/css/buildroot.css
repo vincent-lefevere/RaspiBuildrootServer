@@ -77,7 +77,7 @@ footer > p.jauge {
   text-align: center;
 }
 footer > p.jauge progress {
-  width: calc(100% - 9em);
+  width: calc(100% - 10em);
   height: 8px;
   appearance: none;
   -webkit-appearance: none;
