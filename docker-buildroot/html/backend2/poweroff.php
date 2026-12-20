@@ -16,13 +16,20 @@
     die('false');
  $mysqli = new mysqli(BDDSERVEUR,BDDLOGIN,BDDPASSWD,BDDBASE);
  $p=(int) $_POST['projet'];
- $mysqli->query("LOCK TABLES projects WRITE, act WRITE");
- if ($mysqli->query("SELECT 1 FROM act WHERE id={$p} AND token IS NOT NULL AND email='".$_SESSION['login']."'")->fetch_assoc()) {
-  if ($val=$mysqli->query("SELECT power FROM projects WHERE id={$p}")->fetch_assoc()) poweroff($val['power'],$p);
-  $mysqli->query("UPDATE projects SET power=NULL, cmd=0 WHERE id={$p}");
+ $mysqli->begin_transaction();
+ try {
+  if ($mysqli->query("SELECT 1 FROM act WHERE id={$p} AND token IS NOT NULL AND email='".$_SESSION['login']."'")->fetch_assoc()) {
+   if ($val=$mysqli->query("SELECT power FROM projects WHERE id={$p} FOR UPDATE")->fetch_assoc()) poweroff($val['power'],$p);
+   $mysqli->query("UPDATE projects SET power=NULL, cmd=0 WHERE id={$p}");
+  }
+  $mysqli->commit();
+ } catch (Exception $e) {
+  $mysqli->rollback();
+  throw $e;
+ } finally {
+  frontend($p);
+  send_mqtt_msg("/all");
+  send_mqtt_msg("/cnf");
+  $mysqli->close();
  }
- $mysqli->query("UNLOCK TABLES");
- frontend($p);
- send_mqtt_msg("/all");
- send_mqtt_msg("/cnf");
 ?>

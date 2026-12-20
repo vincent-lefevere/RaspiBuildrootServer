@@ -17,16 +17,22 @@
    exec("git clone --depth 1 git://git/projets.git /data/vm-{$vm}/external");
    exec("tar -C /data/vm-{$vm}/external -xvzpf /data/external.tar.gz");
    $mysqli = new mysqli(BDDSERVEUR,BDDLOGIN,BDDPASSWD,BDDBASE);
-   $mysqli->query("LOCK TABLES departments WRITE");
-   $file="/data/examples/prjbr-{$iddep}.tar.gz";
-   $val=$mysqli->query("SELECT example FROM departments WHERE id={$iddep}")->fetch_assoc();
-   if ($val['example']==1) {
-    if (file_exists($file)) { 
-     exec("tar -C /data/vm-{$vm}/external -xvzpf {$file}");
-    } else $mysqli->query("UPDATE departments SET example=0 WHERE id={$iddep}");
-   } else if (file_exists($file)) unlink($file);
-   $mysqli->query("UNLOCK TABLES");
-   $mysqli->close();
+   $mysqli->begin_transaction();
+   try {
+    $file="/data/examples/prjbr-{$iddep}.tar.gz";
+    $val=$mysqli->query("SELECT example FROM departments WHERE id={$iddep} FOR UPDATE")->fetch_assoc();
+    if ($val['example']==1) {
+     if (file_exists($file)) { 
+      exec("tar -C /data/vm-{$vm}/external -xvzpf {$file}");
+     } else $mysqli->query("UPDATE departments SET example=0 WHERE id={$iddep}");
+    } else if (file_exists($file)) unlink($file);
+    $mysqli->commit();
+   } catch (Exception $e) {
+    $mysqli->roolback();
+    throw $e;
+   } finally {
+    $mysqli->close();
+   }
    exec("cd /data/vm-{$vm}/external ; git config user.email {$email} ; git config user.name \"{$name}\" ; git add --all ; git commit --all -m 'create project' ; git branch -c prj{$p} ; git switch prj{$p} ; git push origin prj{$p}");
   } else
    exec("cd /data/vm-{$vm}/external ; mkdir -p board configs custom-rootfs packages");
@@ -137,9 +143,9 @@ EOT;
 EOT;
   file_put_contents("/data/vm-{$vm}/conf.xml", $tmp);
   $tmp=<<<EOT
-LoadModule mod_sql.c
-LoadModule mod_sql_mysql.c
-LoadModule mod_sftp.c
+#LoadModule mod_sql.c
+#LoadModule mod_sql_mysql.c
+#LoadModule mod_sftp.c
 
 <VirtualHost 0.0.0.0>
   SFTPEngine on
