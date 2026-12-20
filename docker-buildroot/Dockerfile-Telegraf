@@ -1,4 +1,4 @@
-FROM debian:13.3
+FROM debian:13.8
 
 RUN apt-get update && apt-get install -y --no-install-recommends apt-transport-https wget gnupg ca-certificates
 

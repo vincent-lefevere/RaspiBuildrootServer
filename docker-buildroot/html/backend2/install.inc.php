@@ -48,9 +48,7 @@ END;
 CREATE TABLE IF NOT EXISTS toolchains (
   id int(11) AUTO_INCREMENT PRIMARY KEY,
   gcc varchar(8) NULL,
-  headers varchar(16) NULL,
-  file varchar(120) NULL,
-  install bit(1) NOT NULL
+  headers varchar(16) NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
