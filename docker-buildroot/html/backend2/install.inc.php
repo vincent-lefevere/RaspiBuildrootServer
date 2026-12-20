@@ -6,12 +6,12 @@ function installdb() {
   $mysqli->select_db(BDDBASE);
   $query=<<<END
 CREATE TABLE IF NOT EXISTS users (
-  email varchar(320) PRIMARY KEY,
+  email varchar(254) PRIMARY KEY,
   pwd varchar(255) NOT NULL,
   prof bit(1) NOT NULL,
   name varchar(300) NOT NULL,
   grp varchar(12) NULL DEFAULT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS departments (
   id int(11) AUTO_INCREMENT PRIMARY KEY,
   title varchar(200) NOT NULL,
   example bit(1) NOT NULL DEFAULT 0
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -27,21 +27,31 @@ CREATE TABLE IF NOT EXISTS access (
   id int(11),
   grp varchar(12) NOT NULL,
   PRIMARY KEY (id, grp)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
 CREATE TABLE IF NOT EXISTS versions (
   id int(11) AUTO_INCREMENT PRIMARY KEY,
   title varchar(20) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
 CREATE TABLE IF NOT EXISTS defconfs (
   id int(11) AUTO_INCREMENT PRIMARY KEY,
   defconfig varchar(120) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
+END;
+  $mysqli->query($query);
+  $query=<<<END
+CREATE TABLE IF NOT EXISTS toolchains (
+  id int(11) AUTO_INCREMENT PRIMARY KEY,
+  gcc varchar(8) NULL,
+  headers varchar(16) NULL,
+  file varchar(120) NULL,
+  install bit(1) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -53,15 +63,7 @@ CREATE TABLE IF NOT EXISTS prop (
   FOREIGN KEY (idversion) REFERENCES versions (id) ON UPDATE RESTRICT ON DELETE CASCADE,
   FOREIGN KEY (iddefconf) REFERENCES defconfs (id) ON UPDATE RESTRICT ON DELETE CASCADE,
   FOREIGN KEY (idtoolchain) REFERENCES toolchains (id) ON UPDATE RESTRICT ON DELETE CASCADE
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
-END;
-  $mysqli->query($query);
-  $query=<<<END
-CREATE TABLE IF NOT EXISTS toolchains (
-  id int(11) AUTO_INCREMENT PRIMARY KEY,
-  gcc varchar(8) NULL,
-  headers varchar(16) NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -69,7 +71,7 @@ CREATE TABLE IF NOT EXISTS speedups (
   id int(11) AUTO_INCREMENT PRIMARY KEY,
   title varchar(200) NOT NULL,
   del bit(1) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -86,7 +88,7 @@ CREATE TABLE IF NOT EXISTS host_pkgs (
   pri int(11) NOT NULL,
   PRIMARY KEY (id, name),
   FOREIGN KEY (id) REFERENCES speedups (id) ON UPDATE RESTRICT ON DELETE CASCADE
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -117,7 +119,7 @@ CREATE TABLE IF NOT EXISTS pkgs (
   pri int(11) NOT NULL,
   PRIMARY KEY (id, name),
   FOREIGN KEY (id) REFERENCES speedups (id) ON UPDATE RESTRICT ON DELETE CASCADE
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -137,7 +139,7 @@ CREATE TABLE IF NOT EXISTS images (
   FOREIGN KEY (version) REFERENCES versions (id) ON UPDATE RESTRICT ON DELETE CASCADE,
   FOREIGN KEY (toolchain) REFERENCES toolchains (id) ON UPDATE RESTRICT ON DELETE CASCADE,
   FOREIGN KEY (speedup) REFERENCES speedups (id) ON UPDATE RESTRICT ON DELETE CASCADE
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -153,18 +155,18 @@ CREATE TABLE IF NOT EXISTS projects (
   cmd bit(1) NOT NULL DEFAULT 0,
   FOREIGN KEY (iddep) REFERENCES departments (id) ON UPDATE RESTRICT ON DELETE CASCADE,
   FOREIGN KEY (image) REFERENCES images (id) ON UPDATE RESTRICT ON DELETE CASCADE
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
 CREATE TABLE IF NOT EXISTS act (
   id int(11) NOT NULL,
-  email varchar(320) NOT NULL,
+  email varchar(254) NOT NULL,
   token char(32) NULL,
   PRIMARY KEY (id, email),
   FOREIGN KEY (email) REFERENCES users (email) ON UPDATE RESTRICT ON DELETE CASCADE,
   FOREIGN KEY (id) REFERENCES projects (id) ON UPDATE RESTRICT ON DELETE CASCADE
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $query=<<<END
@@ -178,7 +180,7 @@ CREATE TABLE IF NOT EXISTS graph (
   lcpu int(11) NULL,
   lmem smallint(4) NULL,
   PRIMARY KEY (id, timestamp)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
 END;
   $mysqli->query($query);
   $pwd=crypt($_POST['pwd'], '$1$'.substr(base64_encode(random_bytes(6)),0,6).'$');

@@ -1,4 +1,21 @@
 #!/bin/sh
+if ! test -f proftpd/proftpd_debian12.tar.gz
+then
+docker build -t make_proftpd_debian12:current -f proftpd/Dockerfile-Debian12 proftpd
+docker container create --name tmp_proftpd make_proftpd_debian12:current
+docker cp tmp_proftpd:/tmp/proftpd.tar.gz proftpd/proftpd_debian12.tar.gz
+docker container rm tmp_proftpd
+docker rmi make_proftpd_debian12:current
+fi
+if ! test -f proftpd/proftpd_debian13.tar.gz
+then
+docker build -t make_proftpd_debian13:current -f proftpd/Dockerfile-Debian13 proftpd
+docker container create --name tmp_proftpd make_proftpd_debian13:current
+docker cp tmp_proftpd:/tmp/proftpd.tar.gz proftpd/proftpd_debian13.tar.gz
+docker container rm tmp_proftpd
+docker rmi make_proftpd_debian13:current
+fi
+
 if ! test -e conf/web/server.key -a  -e conf/web/server.cer
 then
   openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout conf/web/server.key -out conf/web/server.cer
@@ -29,9 +46,10 @@ mkdir -p /var/tmp/.buildroot-ccache
 chmod 777 /var/tmp/.buildroot-ccache
 mkdir -p data/brdl data/tcdl
 chown www-data data data/brdl data/tcdl
-cat <<EOF >html/backend2/path.inc.php
+cat <<EOF >html/backend2/local.inc.php
 <?php
 define('PATH_ROOT_INSTALL','`pwd`');
+define('BR_IP','`ip addr show $(ip link show | grep ': br-' | cut -d ':' -f2) | grep ' inet ' | cut -c10- | cut -d'/' -f1`');
 ?>
 EOF
 cat <<EOF
