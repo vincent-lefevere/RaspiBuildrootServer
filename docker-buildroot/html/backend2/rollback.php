@@ -52,6 +52,7 @@
   exec("sudo /usr/bin/docker compose -p docker-buildroot -f /data/vm-{$vm}/vm.yml exec -T -w /home/buildroot/output -u buildroot vm-{$vm} make manip_defconfig BR2_EXTERNAL=/home/buildroot/external");
  }
 
+ set_time_limit(120);
  session_start();
  if (!isset($_POST['projet'])||!isset($_POST['num'])||!isset($_SESSION['login'])) die('false');
  $mysqli = new mysqli(BDDSERVEUR,BDDLOGIN,BDDPASSWD,BDDBASE);
@@ -59,12 +60,19 @@
  $num=(int) $_POST['num'];
  $login=$_SESSION['login'];
 
- $mysqli->query("LOCK TABLES projects WRITE, act WRITE");
- if ($mysqli->query("SELECT 1 FROM act WHERE id={$p} AND token IS NOT NULL AND email='{$login}'")->fetch_assoc()) {
-  if ($val=$mysqli->query("SELECT power, image FROM projects WHERE id={$p}")->fetch_assoc())
-   rollback($val['power'],$p,$num,$val['image']);
+ $mysqli->begin_transaction();
+ try {
+  if ($mysqli->query("SELECT 1 FROM act WHERE id={$p} AND token IS NOT NULL AND email='{$login}'")->fetch_assoc()) {
+   if ($val=$mysqli->query("SELECT power, image FROM projects WHERE id={$p} FOR UPDATE")->fetch_assoc())
+    rollback($val['power'],$p,$num,$val['image']);
+  }
+  $mysqli->commit();
+ } catch (Exception $e) {
+  $mysqli->rollback();
+  throw $e;
+ } finally {
+  frontend($p);
+  send_mqtt_msg("/all");
+  $mysqli->close();
  }
- $mysqli->query("UNLOCK TABLES");
- frontend($p);
- send_mqtt_msg("/all");
 ?>

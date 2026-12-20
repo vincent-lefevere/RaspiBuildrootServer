@@ -11,6 +11,7 @@
   exec("chmod -R +w /data/vm-{$vm} ; rm -R /data/vm-{$vm}");
  }
 
+ set_time_limit(120);
  session_start();
  if (!isset($_POST['projet'])||!isset($_SESSION['login']))
     die('false');

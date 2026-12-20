@@ -219,6 +219,7 @@ EOT;
   } else init($vm,$p,$version,$expert,$iddep);
  }
 
+ set_time_limit(120);
  session_start();
  if (!isset($_POST['projet'])||!isset($_SESSION['login'])) die('false');
  $mysqli = new mysqli(BDDSERVEUR,BDDLOGIN,BDDPASSWD,BDDBASE);
